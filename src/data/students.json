@@ -1,0 +1,17 @@
+[
+  { "id": "S001", "name": "Aarav Sharma", "grade": "8", "section": "A", "rollNo": 1, "parentName": "Rohit Sharma", "parentPhone": "+919000000001" },
+  { "id": "S002", "name": "Ananya Iyer", "grade": "8", "section": "A", "rollNo": 2, "parentName": "Lakshmi Iyer", "parentPhone": "+919000000002" },
+  { "id": "S003", "name": "Kabir Singh", "grade": "8", "section": "B", "rollNo": 5, "parentName": "Harpreet Singh", "parentPhone": "+919000000003" },
+  { "id": "S004", "name": "Diya Patel", "grade": "8", "section": "B", "rollNo": 9, "parentName": "Nisha Patel", "parentPhone": "+919000000004" },
+  { "id": "S005", "name": "Vihaan Reddy", "grade": "9", "section": "A", "rollNo": 3, "parentName": "Srinivas Reddy", "parentPhone": "+919000000005" },
+  { "id": "S006", "name": "Ishita Banerjee", "grade": "9", "section": "A", "rollNo": 7, "parentName": "Arindam Banerjee", "parentPhone": "+919000000006" },
+  { "id": "S007", "name": "Arjun Nair", "grade": "9", "section": "B", "rollNo": 4, "parentName": "Meera Nair", "parentPhone": "+919000000007" },
+  { "id": "S008", "name": "Saanvi Gupta", "grade": "9", "section": "B", "rollNo": 11, "parentName": "Amit Gupta", "parentPhone": "+919000000008" },
+  { "id": "S009", "name": "Reyansh Joshi", "grade": "10", "section": "A", "rollNo": 6, "parentName": "Pooja Joshi", "parentPhone": "+919000000009" },
+  { "id": "S010", "name": "Myra Khan", "grade": "10", "section": "A", "rollNo": 8, "parentName": "Imran Khan", "parentPhone": "+919000000010" },
+  { "id": "S011", "name": "Advait Kulkarni", "grade": "10", "section": "B", "rollNo": 2, "parentName": "Sameer Kulkarni", "parentPhone": "+919000000011" },
+  { "id": "S012", "name": "Kiara Mehta", "grade": "10", "section": "B", "rollNo": 10, "parentName": "Ritu Mehta", "parentPhone": "+919000000012" },
+  { "id": "S013", "name": "Ayaan Das", "grade": "7", "section": "A", "rollNo": 4, "parentName": "Sourav Das", "parentPhone": "+919000000013" },
+  { "id": "S014", "name": "Navya Pillai", "grade": "7", "section": "A", "rollNo": 6, "parentName": "Suresh Pillai", "parentPhone": "+919000000014" },
+  { "id": "S015", "name": "Dhruv Verma", "grade": "7", "section": "B", "rollNo": 3, "parentName": "Kavita Verma", "parentPhone": "+919000000015" }
+]
