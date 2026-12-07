@@ -2,7 +2,7 @@
 
 A small circulation desk app for a school librarian. Find a book, check it out to a student for 15 days, follow up with parents on WhatsApp when it's due or overdue, and collect the ₹5/day late fine when it comes back.
 
-Live: _coming soon_
+Live: https://vipinsaini1989.github.io/library-desk/
 
 ## Running it
 
