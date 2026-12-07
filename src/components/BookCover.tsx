@@ -15,9 +15,7 @@ export function BookCover({ book, size = 'M', className }: Props) {
   const url = getCoverUrl(book, size)
 
   return (
-    <div
-      className={cn('aspect-2/3 shrink-0 overflow-hidden rounded-md bg-muted', className)}
-    >
+    <div className={cn('aspect-2/3 shrink-0 overflow-hidden rounded-md bg-muted', className)}>
       {url && !failed ? (
         <img
           src={url}

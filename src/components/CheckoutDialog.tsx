@@ -29,13 +29,7 @@ type Props = {
   onOpenChange: (open: boolean) => void
 }
 
-export function CheckoutDialog({
-  book,
-  students,
-  studentIdsWithBook,
-  open,
-  onOpenChange,
-}: Props) {
+export function CheckoutDialog({ book, students, studentIdsWithBook, open, onOpenChange }: Props) {
   const addCheckout = useCheckoutStore((state) => state.addCheckout)
   const [studentId, setStudentId] = useState<string | null>(null)
 
@@ -94,8 +88,8 @@ export function CheckoutDialog({
         </div>
 
         <p className="text-muted-foreground">
-          Due back on <span className="font-medium text-foreground">{formatDate(dueAt)}</span>{' '}
-          ({LIBRARY_RULES.checkoutDays} days). Late fine is ₹{LIBRARY_RULES.finePerDayRupees} per
+          Due back on <span className="font-medium text-foreground">{formatDate(dueAt)}</span> (
+          {LIBRARY_RULES.checkoutDays} days). Late fine is ₹{LIBRARY_RULES.finePerDayRupees} per
           day.
         </p>
 

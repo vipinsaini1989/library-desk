@@ -1,12 +1,5 @@
 export type Subject =
-  | 'Science'
-  | 'Maths'
-  | 'History'
-  | 'Geography'
-  | 'Fiction'
-  | 'Biography'
-  | 'Computers'
-  | 'English'
+  'Science' | 'Maths' | 'History' | 'Geography' | 'Fiction' | 'Biography' | 'Computers' | 'English'
 
 export type Book = {
   id: string

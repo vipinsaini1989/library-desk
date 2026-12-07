@@ -44,9 +44,7 @@ export function CatalogPage() {
     ...subjects.map((name) => ({ value: name, label: name })),
   ]
 
-  const booksInSubject = (books ?? []).filter(
-    (book) => subject === ALL || book.subject === subject,
-  )
+  const booksInSubject = (books ?? []).filter((book) => subject === ALL || book.subject === subject)
   const filteredBooks = searchBooks(booksInSubject, query)
 
   return (

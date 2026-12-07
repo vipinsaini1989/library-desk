@@ -116,9 +116,7 @@ export function BookDetailPage() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">
-          Currently checked out ({activeCheckouts.length})
-        </h2>
+        <h2 className="text-lg font-semibold">Currently checked out ({activeCheckouts.length})</h2>
         {activeCheckouts.length === 0 ? (
           <p className="text-muted-foreground">All copies are on the shelf.</p>
         ) : (
@@ -128,7 +126,10 @@ export function BookDetailPage() {
               const daysLate = daysBetween(checkout.dueAt, today())
               return (
                 <li key={checkout.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 p-3">
-                  <Link to={`/students/${checkout.studentId}`} className="font-medium hover:underline">
+                  <Link
+                    to={`/students/${checkout.studentId}`}
+                    className="font-medium hover:underline"
+                  >
                     {student?.name ?? checkout.studentId}
                   </Link>
                   {student && (

@@ -15,8 +15,7 @@ export const useCheckoutStore = create<CheckoutState>()(
   persist(
     (set) => ({
       checkouts: buildSeedCheckouts(today()),
-      addCheckout: (checkout) =>
-        set((state) => ({ checkouts: [...state.checkouts, checkout] })),
+      addCheckout: (checkout) => set((state) => ({ checkouts: [...state.checkouts, checkout] })),
       markReturned: (checkoutId, returnedAt) =>
         set((state) => ({
           checkouts: state.checkouts.map((checkout) =>

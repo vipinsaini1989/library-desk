@@ -22,9 +22,7 @@ export function buildSeedCheckouts(todayDate: string): Checkout[] {
       checkedOutAt,
       dueAt: addDays(checkedOutAt, LIBRARY_RULES.checkoutDays),
       returnedAt:
-        seed.returnedDaysAgo === undefined
-          ? undefined
-          : addDays(todayDate, -seed.returnedDaysAgo),
+        seed.returnedDaysAgo === undefined ? undefined : addDays(todayDate, -seed.returnedDaysAgo),
     }
   })
 }
