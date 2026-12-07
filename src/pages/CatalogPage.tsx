@@ -14,6 +14,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { useRequest } from '@/hooks/useRequest'
 import { getAvailableCopies } from '@/lib/circulation'
+import { searchBooks } from '@/lib/searchBooks'
 import { useCheckoutStore } from '@/store/checkoutStore'
 
 const ALL = 'all'
@@ -44,15 +45,10 @@ export function CatalogPage() {
     ...subjects.map((name) => ({ value: name, label: name })),
   ]
 
-  const search = query.trim().toLowerCase()
-  const filteredBooks = (books ?? []).filter((book) => {
-    const matchesSubject = subject === ALL || book.subject === subject
-    const matchesSearch =
-      book.title.toLowerCase().includes(search) ||
-      book.author.toLowerCase().includes(search) ||
-      book.id.toLowerCase().includes(search)
-    return matchesSubject && matchesSearch
-  })
+  const booksInSubject = (books ?? []).filter(
+    (book) => subject === ALL || book.subject === subject,
+  )
+  const filteredBooks = searchBooks(booksInSubject, query)
 
   return (
     <div className="space-y-6">
