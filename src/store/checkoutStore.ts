@@ -1,14 +1,8 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-
-export type Checkout = {
-  id: string
-  bookId: string
-  studentId: string
-  checkedOutAt: string // ISO date
-  dueAt: string // ISO date
-  returnedAt?: string // ISO date
-}
+import { buildSeedCheckouts } from '@/data/seed'
+import { today } from '@/lib/dates'
+import type { Checkout } from '@/types'
 
 type CheckoutState = {
   checkouts: Checkout[]
@@ -16,11 +10,13 @@ type CheckoutState = {
   markReturned: (checkoutId: string, returnedAt: string) => void
 }
 
-// Checkouts are saved to localStorage so they survive a page refresh.
+// Checkouts are the only data the librarian changes, so they live in the
+// store. They start from seed data and are saved to localStorage so they
+// survive a page refresh.
 export const useCheckoutStore = create<CheckoutState>()(
   persist(
     (set) => ({
-      checkouts: [],
+      checkouts: buildSeedCheckouts(today()),
       addCheckout: (checkout) =>
         set((state) => ({ checkouts: [...state.checkouts, checkout] })),
       markReturned: (checkoutId, returnedAt) =>

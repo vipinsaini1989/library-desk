@@ -1,4 +1,5 @@
-import { useCheckoutStore, type Checkout } from './checkoutStore'
+import type { Checkout } from '@/types'
+import { useCheckoutStore } from './checkoutStore'
 
 const checkout: Checkout = {
   id: 'C1',
@@ -22,5 +23,14 @@ describe('checkoutStore', () => {
     useCheckoutStore.getState().addCheckout(checkout)
     useCheckoutStore.getState().markReturned('C1', '2026-12-10')
     expect(useCheckoutStore.getState().checkouts[0].returnedAt).toBe('2026-12-10')
+  })
+})
+
+describe('checkoutStore initial state', () => {
+  it('starts with the seed checkouts', async () => {
+    useCheckoutStore.persist.clearStorage()
+    vi.resetModules()
+    const { useCheckoutStore: freshStore } = await import('./checkoutStore')
+    expect(freshStore.getState().checkouts.length).toBe(13)
   })
 })
