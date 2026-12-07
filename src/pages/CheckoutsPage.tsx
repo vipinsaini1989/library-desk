@@ -1,10 +1,13 @@
+import { useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
+import { toast } from 'sonner'
 import { getBooks } from '@/api/books'
 import { getStudents } from '@/api/students'
 import { ErrorState } from '@/components/ErrorState'
+import { ReturnDialog } from '@/components/ReturnDialog'
 import { StatusBadge } from '@/components/StatusBadge'
-import { buttonVariants } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
@@ -21,20 +24,29 @@ import {
   buildWhatsAppLink,
   calcFine,
   getDueStatus,
+  hasUnpaidFine,
   isActive,
   type DueStatus,
 } from '@/lib/circulation'
 import { formatDate, today } from '@/lib/dates'
 import { useCheckoutStore } from '@/store/checkoutStore'
+import type { Checkout } from '@/types'
 
-const TABS: { value: string; label: string; statuses: DueStatus[] }[] = [
-  { value: 'overdue', label: 'Overdue', statuses: ['overdue'] },
-  { value: 'due-today', label: 'Due today', statuses: ['due-today'] },
-  { value: 'due-soon', label: 'Due tomorrow', statuses: ['due-soon'] },
+type Row = {
+  checkout: Checkout
+  status: DueStatus
+  unpaidFine: boolean
+}
+
+const TABS: { value: string; label: string; show: (row: Row) => boolean }[] = [
+  { value: 'overdue', label: 'Overdue', show: (row) => row.status === 'overdue' },
+  { value: 'due-today', label: 'Due today', show: (row) => row.status === 'due-today' },
+  { value: 'due-soon', label: 'Due tomorrow', show: (row) => row.status === 'due-soon' },
+  { value: 'all', label: 'All checked out', show: (row) => row.status !== 'returned' },
   {
-    value: 'all',
-    label: 'All checked out',
-    statuses: ['overdue', 'due-today', 'due-soon', 'on-time'],
+    value: 'fines',
+    label: 'Fines due',
+    show: (row) => row.status === 'returned' && row.unpaidFine,
   },
 ]
 
@@ -45,6 +57,8 @@ export function CheckoutsPage() {
   const books = useRequest(getBooks)
   const students = useRequest(getStudents)
   const checkouts = useCheckoutStore((state) => state.checkouts)
+  const markFinePaid = useCheckoutStore((state) => state.markFinePaid)
+  const [returning, setReturning] = useState<Checkout | null>(null)
   const todayDate = today()
 
   if (books.isLoading || students.isLoading) {
@@ -73,20 +87,27 @@ export function CheckoutsPage() {
 
   const bookList = books.data
   const studentList = students.data
+  const findBook = (id: string) => bookList.find((b) => b.id === id)
+  const findStudent = (id: string) => studentList.find((s) => s.id === id)
+
   const rows = checkouts
-    .filter(isActive)
+    .filter((checkout) => isActive(checkout) || hasUnpaidFine(checkout, todayDate))
     .map((checkout) => ({
       checkout,
-      book: bookList.find((b) => b.id === checkout.bookId),
-      student: studentList.find((s) => s.id === checkout.studentId),
+      book: findBook(checkout.bookId),
+      student: findStudent(checkout.studentId),
       status: getDueStatus(checkout, todayDate),
       fine: calcFine(checkout, todayDate),
+      unpaidFine: hasUnpaidFine(checkout, todayDate),
     }))
     .sort((a, b) => a.checkout.dueAt.localeCompare(b.checkout.dueAt))
 
-  const countFor = (statuses: DueStatus[]) =>
-    rows.filter((row) => statuses.includes(row.status)).length
-  const visibleRows = rows.filter((row) => tab.statuses.includes(row.status))
+  const visibleRows = rows.filter(tab.show)
+
+  function handleFinePaid(checkout: Checkout, fine: number) {
+    markFinePaid(checkout.id)
+    toast.success(`Fine of ₹${fine} marked as paid.`)
+  }
 
   return (
     <div className="space-y-6">
@@ -99,7 +120,7 @@ export function CheckoutsPage() {
         <TabsList>
           {TABS.map((t) => (
             <TabsTrigger key={t.value} value={t.value}>
-              {t.label} ({countFor(t.statuses)})
+              {t.label} ({rows.filter(t.show).length})
             </TabsTrigger>
           ))}
         </TabsList>
@@ -150,8 +171,13 @@ export function CheckoutsPage() {
                       <TableCell className="text-right">
                         {fine > 0 ? `₹${fine}` : '—'}
                       </TableCell>
-                      <TableCell className="text-right">
-                        {student && book && (
+                      <TableCell className="space-x-2 text-right">
+                        {status === 'returned' && (
+                          <Button size="sm" onClick={() => handleFinePaid(checkout, fine)}>
+                            Mark paid
+                          </Button>
+                        )}
+                        {status !== 'returned' && student && book && (
                           <a
                             href={buildWhatsAppLink(
                               student.parentPhone,
@@ -165,6 +191,11 @@ export function CheckoutsPage() {
                             WhatsApp parent
                           </a>
                         )}
+                        {status !== 'returned' && (
+                          <Button size="sm" onClick={() => setReturning(checkout)}>
+                            Return
+                          </Button>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -174,6 +205,15 @@ export function CheckoutsPage() {
           )}
         </TabsContent>
       </Tabs>
+
+      {returning && (
+        <ReturnDialog
+          checkout={returning}
+          book={findBook(returning.bookId)}
+          student={findStudent(returning.studentId)}
+          onClose={() => setReturning(null)}
+        />
+      )}
     </div>
   )
 }

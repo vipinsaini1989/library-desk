@@ -24,6 +24,12 @@ describe('checkoutStore', () => {
     useCheckoutStore.getState().markReturned('C1', '2026-12-10')
     expect(useCheckoutStore.getState().checkouts[0].returnedAt).toBe('2026-12-10')
   })
+
+  it('marks a fine as paid', () => {
+    useCheckoutStore.getState().addCheckout(checkout)
+    useCheckoutStore.getState().markFinePaid('C1')
+    expect(useCheckoutStore.getState().checkouts[0].finePaid).toBe(true)
+  })
 })
 
 describe('checkoutStore initial state', () => {

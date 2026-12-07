@@ -8,6 +8,7 @@ type CheckoutState = {
   checkouts: Checkout[]
   addCheckout: (checkout: Checkout) => void
   markReturned: (checkoutId: string, returnedAt: string) => void
+  markFinePaid: (checkoutId: string) => void
 }
 
 export const useCheckoutStore = create<CheckoutState>()(
@@ -20,6 +21,12 @@ export const useCheckoutStore = create<CheckoutState>()(
         set((state) => ({
           checkouts: state.checkouts.map((checkout) =>
             checkout.id === checkoutId ? { ...checkout, returnedAt } : checkout,
+          ),
+        })),
+      markFinePaid: (checkoutId) =>
+        set((state) => ({
+          checkouts: state.checkouts.map((checkout) =>
+            checkout.id === checkoutId ? { ...checkout, finePaid: true } : checkout,
           ),
         })),
     }),

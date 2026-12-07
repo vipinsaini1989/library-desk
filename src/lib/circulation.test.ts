@@ -5,6 +5,7 @@ import {
   getActiveCheckouts,
   getAvailableCopies,
   getDueStatus,
+  hasUnpaidFine,
 } from './circulation'
 import type { Book, Checkout, Student } from '@/types'
 
@@ -81,6 +82,13 @@ describe('calcFine', () => {
 
   it('stops counting on the return date', () => {
     expect(calcFine(checkout({ returnedAt: '2026-12-19' }), '2026-12-30')).toBe(15)
+  })
+
+  it('is unpaid until marked paid', () => {
+    const late = checkout({ returnedAt: '2026-12-19' })
+    expect(hasUnpaidFine(late, '2026-12-30')).toBe(true)
+    expect(hasUnpaidFine({ ...late, finePaid: true }, '2026-12-30')).toBe(false)
+    expect(hasUnpaidFine(checkout(), '2026-12-10')).toBe(false)
   })
 })
 

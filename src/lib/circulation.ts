@@ -36,6 +36,10 @@ export function calcFine(checkout: Checkout, today: string) {
   return getDaysLate(checkout, today) * LIBRARY_RULES.finePerDayRupees
 }
 
+export function hasUnpaidFine(checkout: Checkout, today: string) {
+  return !checkout.finePaid && calcFine(checkout, today) > 0
+}
+
 export function buildReminderMessage(
   student: Student,
   book: Book,

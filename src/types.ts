@@ -36,4 +36,5 @@ export type Checkout = {
   checkedOutAt: string // YYYY-MM-DD
   dueAt: string // YYYY-MM-DD
   returnedAt?: string // YYYY-MM-DD
+  finePaid?: boolean
 }
