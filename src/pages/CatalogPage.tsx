@@ -20,7 +20,6 @@ import { useCheckoutStore } from '@/store/checkoutStore'
 const ALL = 'all'
 
 export function CatalogPage() {
-  // Search and subject live in the URL, so they survive going back from a book.
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('q') ?? ''
   const subject = searchParams.get('subject') ?? ALL

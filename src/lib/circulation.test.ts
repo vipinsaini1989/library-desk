@@ -23,8 +23,8 @@ function checkout(id: string, bookId: string, returnedAt?: string): Checkout {
 describe('circulation', () => {
   const checkouts = [
     checkout('C1', 'B1'),
-    checkout('C2', 'B1', '2026-01-10'), // returned
-    checkout('C3', 'B2'), // another book
+    checkout('C2', 'B1', '2026-01-10'),
+    checkout('C3', 'B2'),
   ]
 
   it('lists only active checkouts of the book', () => {

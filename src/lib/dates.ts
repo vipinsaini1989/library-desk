@@ -1,5 +1,4 @@
-// Dates are stored as plain "YYYY-MM-DD" strings (no time, no timezone)
-// because the library only cares about calendar days.
+// Dates are plain "YYYY-MM-DD" strings, the library only cares about days.
 
 export function toISODate(date: Date): string {
   const y = date.getFullYear()
@@ -19,7 +18,6 @@ export function addDays(value: string, days: number): string {
   return toISODate(date)
 }
 
-// Whole calendar days from `from` to `to` (negative if `to` is earlier).
 export function daysBetween(from: string, to: string): number {
   const [fy, fm, fd] = from.split('-').map(Number)
   const [ty, tm, td] = to.split('-').map(Number)
@@ -32,7 +30,6 @@ export function today(): string {
   return toISODate(new Date())
 }
 
-// "2026-12-07" -> "7 Dec 2026"
 export function formatDate(value: string): string {
   return parseISODate(value).toLocaleDateString('en-IN', {
     day: 'numeric',

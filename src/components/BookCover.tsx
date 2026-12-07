@@ -10,7 +10,6 @@ type Props = {
   className?: string
 }
 
-// Shows the Open Library cover, or a book icon when there is none.
 export function BookCover({ book, size = 'M', className }: Props) {
   const [failed, setFailed] = useState(false)
   const url = getCoverUrl(book, size)

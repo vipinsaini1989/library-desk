@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// Loads data from the API and tracks loading and error states.
-// `load` must be stable (wrap it in useCallback) or it will refetch on every render.
+// `load` must be stable (useCallback), otherwise it refetches every render.
 export function useRequest<T>(load: () => Promise<T>) {
   const [data, setData] = useState<T>()
   const [error, setError] = useState<Error>()
@@ -9,7 +8,7 @@ export function useRequest<T>(load: () => Promise<T>) {
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    let ignore = false // skip results from an old request
+    let ignore = false
     load()
       .then((result) => {
         if (!ignore) setData(result)

@@ -24,7 +24,6 @@ import type { Book, Student } from '@/types'
 type Props = {
   book: Book
   students: Student[]
-  // Students who already have a copy of this book.
   studentIdsWithBook: string[]
   open: boolean
   onOpenChange: (open: boolean) => void

@@ -1,6 +1,5 @@
 import type { Book, Checkout } from '@/types'
 
-// A checkout is active until the book comes back.
 export function isActive(checkout: Checkout) {
   return !checkout.returnedAt
 }

@@ -10,9 +10,6 @@ type CheckoutState = {
   markReturned: (checkoutId: string, returnedAt: string) => void
 }
 
-// Checkouts are the only data the librarian changes, so they live in the
-// store. They start from seed data and are saved to localStorage so they
-// survive a page refresh.
 export const useCheckoutStore = create<CheckoutState>()(
   persist(
     (set) => ({

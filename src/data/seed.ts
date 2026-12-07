@@ -11,8 +11,7 @@ type SeedCheckout = {
   returnedDaysAgo?: number
 }
 
-// Seed dates are stored as "days ago" so the demo always has books that are
-// due tomorrow, due today and overdue, no matter when the app is opened.
+// Stored as "days ago" so there is always something due or overdue.
 export function buildSeedCheckouts(todayDate: string): Checkout[] {
   return (seedCheckouts as SeedCheckout[]).map((seed) => {
     const checkedOutAt = addDays(todayDate, -seed.checkedOutDaysAgo)

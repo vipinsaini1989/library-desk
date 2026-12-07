@@ -1,6 +1,4 @@
-// A tiny fake HTTP client. It makes local JSON behave like a real API:
-// responses are async, take a little time, and can fail.
-// Replacing this file with real `fetch` calls is all a backend would need.
+// Fake API: adds a delay, and fails when the URL has ?simulateError.
 
 export class ApiError extends Error {
   status: number
@@ -14,7 +12,6 @@ export class ApiError extends Error {
 
 const DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 600
 
-// Open the app with ?simulateError in the URL to see every error state.
 function shouldSimulateError() {
   return new URLSearchParams(window.location.search).has('simulateError')
 }

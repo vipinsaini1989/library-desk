@@ -14,7 +14,7 @@ export type Book = {
   author: string
   subject: Subject
   totalCopies: number
-  coverId?: number // Open Library cover id; missing means no cover found
+  coverId?: number
   publishedYear?: number
   pages?: number
 }
@@ -26,7 +26,7 @@ export type Student = {
   section: string
   rollNo: number
   parentName: string
-  parentPhone: string // E.164 format, used for WhatsApp reminders
+  parentPhone: string
 }
 
 export type Checkout = {
