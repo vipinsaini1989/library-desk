@@ -1,0 +1,15 @@
+[
+  { "id": "C001", "bookId": "B031", "studentId": "S001", "checkedOutDaysAgo": 14, "note": "due tomorrow" },
+  { "id": "C002", "bookId": "B024", "studentId": "S002", "checkedOutDaysAgo": 15, "note": "due today" },
+  { "id": "C003", "bookId": "B013", "studentId": "S003", "checkedOutDaysAgo": 18, "note": "3 days overdue" },
+  { "id": "C004", "bookId": "B020", "studentId": "S004", "checkedOutDaysAgo": 25, "note": "10 days overdue" },
+  { "id": "C005", "bookId": "B002", "studentId": "S005", "checkedOutDaysAgo": 5, "note": "only copy is out" },
+  { "id": "C006", "bookId": "B026", "studentId": "S006", "checkedOutDaysAgo": 2 },
+  { "id": "C007", "bookId": "B016", "studentId": "S007", "checkedOutDaysAgo": 17, "note": "2 days overdue" },
+  { "id": "C008", "bookId": "B024", "studentId": "S008", "checkedOutDaysAgo": 14, "note": "due tomorrow" },
+  { "id": "C009", "bookId": "B038", "studentId": "S009", "checkedOutDaysAgo": 20, "returnedDaysAgo": 3, "note": "returned 2 days late" },
+  { "id": "C010", "bookId": "B033", "studentId": "S010", "checkedOutDaysAgo": 30, "returnedDaysAgo": 20, "note": "returned on time" },
+  { "id": "C011", "bookId": "B024", "studentId": "S011", "checkedOutDaysAgo": 1, "note": "all 3 copies now out" },
+  { "id": "C012", "bookId": "B012", "studentId": "S012", "checkedOutDaysAgo": 8 },
+  { "id": "C013", "bookId": "B044", "studentId": "S013", "checkedOutDaysAgo": 16, "note": "1 day overdue" }
+]
