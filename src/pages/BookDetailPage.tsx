@@ -12,8 +12,8 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useRequest } from '@/hooks/useRequest'
-import { getActiveCheckouts } from '@/lib/circulation'
-import { daysBetween, formatDate, today } from '@/lib/dates'
+import { getActiveCheckouts, getAvailableCopies, getDueStatus } from '@/lib/circulation'
+import { formatDate, today } from '@/lib/dates'
 import { useCheckoutStore } from '@/store/checkoutStore'
 
 export function BookDetailPage() {
@@ -58,8 +58,8 @@ export function BookDetailPage() {
   const error = book.error ?? students.error
   if (error || !book.data || !students.data) {
     const retry = () => {
-      if (book.error) book.retry()
-      if (students.error) students.retry()
+      book.retry()
+      students.retry()
     }
     return (
       <div className="space-y-6">
@@ -71,7 +71,7 @@ export function BookDetailPage() {
 
   const currentBook = book.data
   const activeCheckouts = getActiveCheckouts(currentBook.id, checkouts)
-  const available = currentBook.totalCopies - activeCheckouts.length
+  const available = getAvailableCopies(currentBook, checkouts)
   const nextDue = activeCheckouts.map((c) => c.dueAt).sort()[0]
   const details = [
     currentBook.publishedYear && `Published ${currentBook.publishedYear}`,
@@ -123,7 +123,6 @@ export function BookDetailPage() {
           <ul className="divide-y rounded-lg border">
             {activeCheckouts.map((checkout) => {
               const student = students.data?.find((s) => s.id === checkout.studentId)
-              const daysLate = daysBetween(checkout.dueAt, today())
               return (
                 <li key={checkout.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 p-3">
                   <Link
@@ -140,7 +139,9 @@ export function BookDetailPage() {
                   <span className="text-sm text-muted-foreground">
                     Due {formatDate(checkout.dueAt)}
                   </span>
-                  {daysLate > 0 && <Badge variant="destructive">Overdue</Badge>}
+                  {getDueStatus(checkout, today()) === 'overdue' && (
+                    <Badge variant="destructive">Overdue</Badge>
+                  )}
                 </li>
               )
             })}

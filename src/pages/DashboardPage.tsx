@@ -9,6 +9,7 @@ import { useRequest } from '@/hooks/useRequest'
 import { calcFine, getDaysLate, getDueStatus, hasUnpaidFine, isActive } from '@/lib/circulation'
 import { parseISODate, today } from '@/lib/dates'
 import { useCheckoutStore } from '@/store/checkoutStore'
+import type { Checkout } from '@/types'
 
 export function DashboardPage() {
   const books = useRequest(getBooks)
@@ -21,8 +22,7 @@ export function DashboardPage() {
   const dueToday = active.filter((c) => getDueStatus(c, todayDate) === 'due-today')
   const dueSoon = active.filter((c) => getDueStatus(c, todayDate) === 'due-soon')
   const unpaid = checkouts.filter((c) => !isActive(c) && hasUnpaidFine(c, todayDate))
-  const sumFines = (list: typeof checkouts) =>
-    list.reduce((sum, c) => sum + calcFine(c, todayDate), 0)
+  const sumFines = (list: Checkout[]) => list.reduce((sum, c) => sum + calcFine(c, todayDate), 0)
 
   const stats = [
     {
@@ -46,8 +46,8 @@ export function DashboardPage() {
   const totalCopies = books.data?.reduce((sum, b) => sum + b.totalCopies, 0) ?? 0
   const error = books.error ?? students.error
   const retry = () => {
-    if (books.error) books.retry()
-    if (students.error) students.retry()
+    books.retry()
+    students.retry()
   }
 
   return (

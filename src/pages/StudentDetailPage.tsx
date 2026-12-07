@@ -64,8 +64,8 @@ export function StudentDetailPage() {
   const error = student.error ?? books.error
   if (error || !student.data || !books.data) {
     const retry = () => {
-      if (student.error) student.retry()
-      if (books.error) books.retry()
+      student.retry()
+      books.retry()
     }
     return (
       <div className="space-y-6">

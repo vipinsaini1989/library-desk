@@ -22,11 +22,14 @@ import { useRequest } from '@/hooks/useRequest'
 import { calcFine, getDueStatus, hasUnpaidFine, isActive, type DueStatus } from '@/lib/circulation'
 import { formatDate, today } from '@/lib/dates'
 import { useCheckoutStore } from '@/store/checkoutStore'
-import type { Checkout } from '@/types'
+import type { Book, Checkout, Student } from '@/types'
 
 type Row = {
   checkout: Checkout
+  book?: Book
+  student?: Student
   status: DueStatus
+  fine: number
   unpaidFine: boolean
 }
 
@@ -66,8 +69,8 @@ export function CheckoutsPage() {
   const error = books.error ?? students.error
   if (error || !books.data || !students.data) {
     const retry = () => {
-      if (books.error) books.retry()
-      if (students.error) students.retry()
+      books.retry()
+      students.retry()
     }
     return (
       <div className="space-y-6">
@@ -84,7 +87,7 @@ export function CheckoutsPage() {
 
   const rows = checkouts
     .filter((checkout) => isActive(checkout) || hasUnpaidFine(checkout, todayDate))
-    .map((checkout) => ({
+    .map((checkout): Row => ({
       checkout,
       book: findBook(checkout.bookId),
       student: findStudent(checkout.studentId),
