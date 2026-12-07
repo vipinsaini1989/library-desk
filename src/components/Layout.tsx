@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router'
 const links = [
   { to: '/', label: 'Dashboard' },
   { to: '/books', label: 'Catalog' },
-  { to: '/loans', label: 'Loans' },
+  { to: '/checkouts', label: 'Checkouts' },
 ]
 
 export function Layout() {

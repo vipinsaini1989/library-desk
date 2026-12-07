@@ -1,0 +1,26 @@
+import { useCheckoutStore, type Checkout } from './checkoutStore'
+
+const checkout: Checkout = {
+  id: 'C1',
+  bookId: 'B1',
+  studentId: 'S1',
+  checkedOutAt: '2026-12-01',
+  dueAt: '2026-12-16',
+}
+
+describe('checkoutStore', () => {
+  beforeEach(() => {
+    useCheckoutStore.setState({ checkouts: [] })
+  })
+
+  it('adds a checkout', () => {
+    useCheckoutStore.getState().addCheckout(checkout)
+    expect(useCheckoutStore.getState().checkouts).toEqual([checkout])
+  })
+
+  it('marks a checkout as returned', () => {
+    useCheckoutStore.getState().addCheckout(checkout)
+    useCheckoutStore.getState().markReturned('C1', '2026-12-10')
+    expect(useCheckoutStore.getState().checkouts[0].returnedAt).toBe('2026-12-10')
+  })
+})

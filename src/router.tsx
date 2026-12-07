@@ -3,7 +3,7 @@ import { Layout } from '@/components/Layout'
 import { BookDetailPage } from '@/pages/BookDetailPage'
 import { CatalogPage } from '@/pages/CatalogPage'
 import { DashboardPage } from '@/pages/DashboardPage'
-import { LoansPage } from '@/pages/LoansPage'
+import { CheckoutsPage } from '@/pages/CheckoutsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StudentDetailPage } from '@/pages/StudentDetailPage'
 
@@ -15,7 +15,7 @@ export const router = createBrowserRouter([
       { index: true, element: <DashboardPage /> },
       { path: 'books', element: <CatalogPage /> },
       { path: 'books/:bookId', element: <BookDetailPage /> },
-      { path: 'loans', element: <LoansPage /> },
+      { path: 'checkouts', element: <CheckoutsPage /> },
       { path: 'students/:studentId', element: <StudentDetailPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
