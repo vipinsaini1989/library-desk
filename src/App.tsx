@@ -1,12 +1,8 @@
-import { Button } from '@/components/ui/button'
+import { RouterProvider } from 'react-router'
+import { router } from '@/router'
 
 function App() {
-  return (
-    <main className="min-h-screen p-8">
-      <h1 className="text-2xl font-bold">Library Circulation Desk</h1>
-      <Button className="mt-4">Get started</Button>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App
