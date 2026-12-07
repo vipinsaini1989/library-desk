@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react'
-import { MessageCircle } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { ApiError } from '@/api/client'
@@ -8,7 +7,8 @@ import { getStudent } from '@/api/students'
 import { ErrorState } from '@/components/ErrorState'
 import { ReturnDialog } from '@/components/ReturnDialog'
 import { StatusBadge } from '@/components/StatusBadge'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -20,14 +20,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { useRequest } from '@/hooks/useRequest'
-import {
-  buildReminderMessage,
-  buildWhatsAppLink,
-  calcFine,
-  getDueStatus,
-  hasUnpaidFine,
-  isActive,
-} from '@/lib/circulation'
+import { calcFine, getDueStatus, hasUnpaidFine, isActive } from '@/lib/circulation'
 import { formatDate, today } from '@/lib/dates'
 import { useCheckoutStore } from '@/store/checkoutStore'
 import type { Checkout } from '@/types'
@@ -108,8 +101,7 @@ export function StudentDetailPage() {
         <span className="text-sm text-muted-foreground">{currentStudent.id}</span>
         <h1 className="text-3xl font-bold">{currentStudent.name}</h1>
         <p className="text-muted-foreground">
-          Class {currentStudent.grade}-{currentStudent.section} · Roll no{' '}
-          {currentStudent.rollNo}
+          Class {currentStudent.grade}-{currentStudent.section} · Roll no {currentStudent.rollNo}
         </p>
         <Separator className="my-3" />
         <div className="flex flex-wrap items-center gap-3">
@@ -159,18 +151,12 @@ export function StudentDetailPage() {
                       <TableCell className="text-right">{fine > 0 ? `₹${fine}` : '—'}</TableCell>
                       <TableCell className="space-x-2 text-right">
                         {book && (
-                          <a
-                            href={buildWhatsAppLink(
-                              currentStudent.parentPhone,
-                              buildReminderMessage(currentStudent, book, checkout, todayDate),
-                            )}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={buttonVariants({ variant: 'outline', size: 'sm' })}
-                          >
-                            <MessageCircle />
-                            WhatsApp parent
-                          </a>
+                          <WhatsAppButton
+                            student={currentStudent}
+                            book={book}
+                            checkout={checkout}
+                            today={todayDate}
+                          />
                         )}
                         <Button size="sm" onClick={() => setReturning(checkout)}>
                           Return

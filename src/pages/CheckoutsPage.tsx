@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { MessageCircle } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import { getBooks } from '@/api/books'
@@ -7,7 +6,8 @@ import { getStudents } from '@/api/students'
 import { ErrorState } from '@/components/ErrorState'
 import { ReturnDialog } from '@/components/ReturnDialog'
 import { StatusBadge } from '@/components/StatusBadge'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
@@ -19,15 +19,7 @@ import {
 } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useRequest } from '@/hooks/useRequest'
-import {
-  buildReminderMessage,
-  buildWhatsAppLink,
-  calcFine,
-  getDueStatus,
-  hasUnpaidFine,
-  isActive,
-  type DueStatus,
-} from '@/lib/circulation'
+import { calcFine, getDueStatus, hasUnpaidFine, isActive, type DueStatus } from '@/lib/circulation'
 import { formatDate, today } from '@/lib/dates'
 import { useCheckoutStore } from '@/store/checkoutStore'
 import type { Checkout } from '@/types'
@@ -168,9 +160,7 @@ export function CheckoutsPage() {
                       <TableCell>
                         <StatusBadge status={status} />
                       </TableCell>
-                      <TableCell className="text-right">
-                        {fine > 0 ? `₹${fine}` : '—'}
-                      </TableCell>
+                      <TableCell className="text-right">{fine > 0 ? `₹${fine}` : '—'}</TableCell>
                       <TableCell className="space-x-2 text-right">
                         {status === 'returned' && (
                           <Button size="sm" onClick={() => handleFinePaid(checkout, fine)}>
@@ -178,18 +168,12 @@ export function CheckoutsPage() {
                           </Button>
                         )}
                         {status !== 'returned' && student && book && (
-                          <a
-                            href={buildWhatsAppLink(
-                              student.parentPhone,
-                              buildReminderMessage(student, book, checkout, todayDate),
-                            )}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={buttonVariants({ variant: 'outline', size: 'sm' })}
-                          >
-                            <MessageCircle />
-                            WhatsApp parent
-                          </a>
+                          <WhatsAppButton
+                            student={student}
+                            book={book}
+                            checkout={checkout}
+                            today={todayDate}
+                          />
                         )}
                         {status !== 'returned' && (
                           <Button size="sm" onClick={() => setReturning(checkout)}>
