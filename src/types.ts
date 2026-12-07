@@ -15,6 +15,8 @@ export type Book = {
   subject: Subject
   totalCopies: number
   coverId?: number // Open Library cover id; missing means no cover found
+  publishedYear?: number
+  pages?: number
 }
 
 export type Student = {
