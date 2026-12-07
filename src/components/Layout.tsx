@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router'
+import { LibraryBig } from 'lucide-react'
+import { Link, NavLink, Outlet } from 'react-router'
 
 const links = [
   { to: '/', label: 'Dashboard' },
@@ -11,7 +12,10 @@ export function Layout() {
     <div className="min-h-screen">
       <header className="border-b">
         <nav className="mx-auto flex max-w-6xl items-center gap-6 p-4">
-          <span className="font-bold">Library Desk</span>
+          <Link to="/" className="flex items-center gap-2 font-bold">
+            <LibraryBig className="size-6" aria-hidden="true" />
+            Library Desk
+          </Link>
           {links.map((link) => (
             <NavLink
               key={link.to}
