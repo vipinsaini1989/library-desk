@@ -7,17 +7,20 @@ import { CheckoutsPage } from '@/pages/CheckoutsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { StudentDetailPage } from '@/pages/StudentDetailPage'
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'books', element: <CatalogPage /> },
-      { path: 'books/:bookId', element: <BookDetailPage /> },
-      { path: 'checkouts', element: <CheckoutsPage /> },
-      { path: 'students/:studentId', element: <StudentDetailPage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
-  },
-])
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <Layout />,
+      children: [
+        { index: true, element: <DashboardPage /> },
+        { path: 'books', element: <CatalogPage /> },
+        { path: 'books/:bookId', element: <BookDetailPage /> },
+        { path: 'checkouts', element: <CheckoutsPage /> },
+        { path: 'students/:studentId', element: <StudentDetailPage /> },
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+)
