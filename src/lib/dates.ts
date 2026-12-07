@@ -31,3 +31,12 @@ export function daysBetween(from: string, to: string): number {
 export function today(): string {
   return toISODate(new Date())
 }
+
+// "2026-12-07" -> "7 Dec 2026"
+export function formatDate(value: string): string {
+  return parseISODate(value).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}

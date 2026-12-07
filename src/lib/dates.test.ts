@@ -1,4 +1,4 @@
-import { addDays, daysBetween, parseISODate, toISODate } from './dates'
+import { addDays, daysBetween, formatDate, parseISODate, toISODate } from './dates'
 
 describe('dates', () => {
   it('round-trips a date string', () => {
@@ -15,5 +15,9 @@ describe('dates', () => {
     expect(daysBetween('2026-12-01', '2026-12-16')).toBe(15)
     expect(daysBetween('2026-12-16', '2026-12-01')).toBe(-15)
     expect(daysBetween('2026-12-01', '2026-12-01')).toBe(0)
+  })
+
+  it('formats a date for display', () => {
+    expect(formatDate('2026-12-07')).toBe('7 Dec 2026')
   })
 })

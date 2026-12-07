@@ -1,5 +1,6 @@
 import { LibraryBig } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router'
+import { Toaster } from '@/components/ui/sonner'
 
 const links = [
   { to: '/', label: 'Dashboard' },
@@ -33,6 +34,7 @@ export function Layout() {
       <main className="mx-auto max-w-6xl p-4">
         <Outlet />
       </main>
+      <Toaster />
     </div>
   )
 }
